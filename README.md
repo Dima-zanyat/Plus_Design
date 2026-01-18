@@ -76,86 +76,86 @@ PET_PROJECT/
 ├── pytest.ini
 ├── README.md
 ├── requirements.txt
-└── Plus_Design/         # Django-проект
-    │
-    ├── db.sqlite3
-    ├── manage.py
-    ├── PD_logger.log
-    │
-    ├── PlusDesign/      # конфигурация Django
-    │   ├── settings.py
-    │   ├── urls.py
-    │   ├── asgi.py
-    │   ├── wsgi.py
-    │   └── __init__.py
-    │
-    ├── api_dadata/      # приложение для работы с внешним API Dadata
-    │   ├── urls.py
-    │   ├── views.py
-    │   ├── apps.py
-    │   ├── migrations/
-    │   └── __init__.py
-    │
-    ├── blog/            # заготовка блога
-    │   ├── apps.py
-    │   └── migrations/
-    │
-    ├── main/            # главное приложение (главная, контакты, услуги)
-    │   ├── urls.py
-    │   ├── apps.py
-    │   ├── migrations/
-    │   └── __init__.py
-    │
-    ├── orders/          # заказ с формой и email-уведомлениями
-    │   ├── admin.py
-    │   ├── models.py
-    │   ├── forms.py
-    │   ├── urls.py
-    │   ├── views.py
-    │   ├── migrations/
-    │   └── __init__.py
-    │
-    ├── projects/        # проекты и галерея изображений
-    │   ├── admin.py
-    │   ├── models.py
-    │   ├── constant.py
-    │   ├── urls.py
-    │   ├── views.py
-    │   ├── migrations/
-    │   └── __init__.py
-    │
-    ├── users/           # пользовательские модели
-    │   ├── models.py
-    │   ├── apps.py
-    │   ├── migrations/
-    │   └── __init__.py
-    │
-    ├── reviews/         # отзывы (заготовка)
-    │   ├── apps.py
-    │   ├── migrations/
-    │   └── __init__.py
-    │
-    ├── media/           # загружаемые файлы пользователей
-    │   ├── avatars/
-    │   ├── products/
-    │   └── projects/
-    │
-    ├── static/          # статические файлы проекта
-    │   ├── bootstrap/
-    │   ├── css/
-    │   └── js/
-    │
-    ├── templates/       # HTML-шаблоны
-    │   ├── base.html
-    │   ├── includes/
-    │   ├── main/
-    │   ├── orders/
-    │   ├── pages/
-    │   └── projects/
-    │
-    └── tests/           # pytest-тесты
-        ├── conftest.py
-        ├── test_content.py
-        ├── test_dadata.py
-        ├── test_routes.py
-        └── __init__.py
+└── Plus_Design/ # Django-проект
+│
+├── db.sqlite3
+├── manage.py
+├── PD_logger.log
+│
+├── PlusDesign/ # конфигурация Django
+│ ├── settings.py
+│ ├── urls.py
+│ ├── asgi.py
+│ ├── wsgi.py
+│ └── init.py
+│
+├── api_dadata/ # приложение для работы с внешним API Dadata
+│ ├── urls.py
+│ ├── views.py
+│ ├── apps.py
+│ ├── migrations/
+│ └── init.py
+│
+├── blog/ # заготовка блога
+│ ├── apps.py
+│ └── migrations/
+│
+├── main/ # главное приложение
+│ ├── urls.py
+│ ├── apps.py
+│ ├── migrations/
+│ └── init.py
+│
+├── orders/ # заказы
+│ ├── admin.py
+│ ├── models.py
+│ ├── forms.py
+│ ├── urls.py
+│ ├── views.py
+│ ├── migrations/
+│ └── init.py
+│
+├── projects/ # проекты
+│ ├── admin.py
+│ ├── models.py
+│ ├── constant.py
+│ ├── urls.py
+│ ├── views.py
+│ ├── migrations/
+│ └── init.py
+│
+├── users/ # пользователи
+│ ├── models.py
+│ ├── apps.py
+│ ├── migrations/
+│ └── init.py
+│
+├── reviews/ # отзывы
+│ ├── apps.py
+│ ├── migrations/
+│ └── init.py
+│
+├── media/ # загружаемые файлы
+│ ├── avatars/
+│ ├── products/
+│ └── projects/
+│
+├── static/ # статические файлы
+│ ├── bootstrap/
+│ ├── css/
+│ └── js/
+│
+├── templates/ # HTML-шаблоны
+│ ├── base.html
+│ ├── includes/
+│ ├── main/
+│ ├── orders/
+│ ├── pages/
+│ └── projects/
+│
+└── tests/ # pytest-тесты
+├── conftest.py
+├── test_content.py
+├── test_dadata.py
+├── test_routes.py
+└── init.py
