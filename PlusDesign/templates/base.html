@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlusDesign — Дизайн-проекты от Анастасии</title>
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    {% block head_extra %}{% endblock head_extra %}
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+  <div class="page-wrapper">
+    {% include "includes/header.html" %}
+    
+    <main class="content">
+        {% block content %}{% endblock content %}
+    </main>
+
+    {% include "includes/footer.html" %}
+  </div>
+
+  <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  {% block scripts %}{% endblock scripts %}
+</body>

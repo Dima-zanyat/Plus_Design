@@ -1,0 +1,102 @@
+/* ================================
+   Japandi стиль для формы заказа
+   ================================ */
+body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background-color: #F9F6F1;
+    color: #2C2C2C;
+}
+
+.container {
+    background: #FFFFFF;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+h2 {
+    font-weight: 500;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+label {
+    font-weight: 400;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.active {
+    background: #0000;
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #DDD2C4;
+    padding: 10px 14px;
+    font-size: 16px;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #BFAF97;
+    box-shadow: 0 0 0 2px rgba(191, 175, 151, 0.2);
+}
+
+.btn {
+    background-color: #BFAF97;
+    color: #2C2C2C;
+    font-weight: 500;
+    border-radius: 8px;
+    border: none;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: #A59279;
+    color: #fff;
+}
+
+/* ================================
+   Japandi стиль для подсказок автокомплита
+   ================================ */
+.autocomplete-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+}
+
+.autocomplete-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    border-bottom: 1px solid #f2f2f2;
+    transition: background 0.2s;
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+/* Наведение и активный элемент (стрелки) */
+.autocomplete-item:hover,
+.autocomplete-item.active {
+    background: #BFAF97; /* мягкий бежево-кремовый */
+    color: #2c2c2c;      /* тёмный текст */
+}
+
+/* Немного смягчаем шрифт для Japandi */
+.autocomplete-item {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.02em;
+}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{% static 'css/list_projects.css' %}">
+{% endblock head_extra %}
+
+{% block content %}
+<section class="projects-section">
+    <h2 class="projects-section__title">Наши проекты</h2>
+
+    <div class="projects-section__grid">
+        {% for project in object_list %}
+        <div class="projects-section__card">
+            {% if project.image %}
+            <a href="{{ project.get_absolute_url }}">
+                <img src="{{ project.image.url }}" alt="{{ project.title }}">
+            </a>
+            {% endif %}
+            <h3 class="projects-section__card-title">
+                <a href="{{ project.get_absolute_url }}">{{ project.title }}</a>
+            </h3>
+            <p class="projects-section__card-description">
+                {{ project.description|truncatechars:100 }}
+            </p>
+        </div>
+        {% empty %}
+        <p>Проекты пока отсутствуют.</p>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+    <div class="projects-section__pagination">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+        {% endif %}
+        <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Вперед →</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</section>
+{% endblock content %}

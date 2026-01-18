@@ -1,0 +1,116 @@
+/* =====================================
+   Общие стили
+   ===================================== */
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: #F9F6F1; /* мягкий бежевый фон */
+    color: #020202;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: #070707;
+    transition: 0.2s;
+}
+
+a:hover {
+    opacity: 0.7;
+}
+
+/* =====================================
+   Header
+   ===================================== */
+header {
+    padding: 25px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F5F3EE;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+nav a {
+    margin-left: 30px;
+    font-weight: 400;
+    color: #060606;
+}
+
+/* =====================================
+   Hero (главная секция)
+   ===================================== */
+.hero {
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: #020202;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.7;
+    margin-bottom: 35px;
+}
+
+/* =====================================
+   Footer
+   ===================================== */
+.footer {
+    padding: 50px 10%;
+    text-align: center;
+    font-size: 14px;
+    color: #6B6358;
+    background: #F5F3EE;
+}
+/* =====================================
+   Кнопки (Главная)
+   ===================================== */
+.order-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #CFC6B7;
+    color: #2C2C2C;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.order-btn:hover {
+    background: #BFAF97;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* растягиваем на всю высоту экрана */
+}
+
+.content {
+    flex: 1; /* main занимает всё свободное место между header и footer */
+}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="{% static 'css/order_form.css' %}">
+{% endblock head_extra %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 550px;">
+    <h2 class="mb-4">Оставить заявку</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <!-- Имя -->
+        <div class="mb-3">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            <div class="text-danger">{{ form.name.errors }}</div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            <div class="text-danger">{{ form.email.errors }}</div>
+        </div>
+
+        <!-- Телефон -->
+        <div class="mb-3">
+            {{ form.phone.label_tag }}
+            {{ form.phone }}
+            <div class="text-danger">{{ form.phone.errors }}</div>
+        </div>
+
+        <!-- Локация с автокомплитом -->
+        <div class="mb-3 position-relative">
+            {{ form.location.label_tag }}
+            {{ form.location }}
+            <div id="location-list" class="autocomplete-list"></div>
+            <div class="text-danger">{{ form.location.errors }}</div>
+        </div>
+
+        <!-- Сообщение -->
+        <div class="mb-3">
+            {{ form.message.label_tag }}
+            {{ form.message }}
+            <div class="text-danger">{{ form.message.errors }}</div>
+        </div>
+
+        <button type="submit" class="btn btn-dark w-100 py-2">Отправить</button>
+    </form>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+  <script>
+    const csrftoken = "{{ csrf_token }}";
+  </script>
+  <script src="{% static 'js/orders_js/location-autocomplete.js' %}"></script>
+{% endblock scripts %} 

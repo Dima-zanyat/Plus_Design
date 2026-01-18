@@ -1,0 +1,118 @@
+/* =====================================
+   Секция проектов
+   ===================================== */
+.projects-section {
+    padding: 70px 10%;
+    background: #F9F6F1; /* мягкий бежевый фон */
+}
+
+/* Заголовок */
+.projects-section__title {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 45px;
+    font-weight: 500;
+    color: #4B4B4B;
+}
+
+/* =====================================
+   Сетка проектов
+   ===================================== */
+.projects-section__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(240px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+/* =====================================
+   Карточка проекта
+   ===================================== */
+.projects-section__card {
+    background: #FFF9F3; /* светлый бежевый */
+    border: 1px solid #E6E2D8;
+    border-radius: 10px;
+    padding: 18px;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+/* Hover — мягкий и спокойный */
+.projects-section__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border-color: #CFC6B7;
+}
+
+/* Изображение */
+.projects-section__card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    transition: transform 0.35s ease;
+}
+
+.projects-section__card img:hover {
+    transform: scale(1.02);
+}
+
+/* Заголовок карточки */
+.projects-section__card-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.projects-section__card-title a {
+    color: #2C2C2C;
+    text-decoration: none;
+}
+
+/* Описание */
+.projects-section__card-description {
+    font-size: 14px;
+    color: #6B6358;
+    line-height: 1.6;
+}
+
+/* =====================================
+   Пагинация
+   ===================================== */
+.projects-section__pagination {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.projects-section__pagination a {
+    margin: 0 12px;
+    font-weight: 500;
+    color: #4B4B4B;
+    transition: opacity 0.2s ease;
+}
+
+.projects-section__pagination a:hover {
+    opacity: 0.6;
+}
+
+/* =====================================
+   Адаптивность
+   ===================================== */
+@media (max-width: 1200px) {
+    .projects-section__grid {
+        grid-template-columns: repeat(2, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .projects-section {
+        padding: 50px 6%;
+    }
+
+    .projects-section__grid {
+        grid-template-columns: 1fr;
+    }
+}

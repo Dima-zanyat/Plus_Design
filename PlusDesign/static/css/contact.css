@@ -1,0 +1,41 @@
+/* contact.css */
+
+/* Секция контактов */
+#contact {
+    padding: 80px 10%;
+    background-color: #F9F6F1; /* мягкий бежевый фон */
+    color: #111; /* основной текст темный */
+    text-align: center;
+}
+
+#contact h2 {
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    color: #020202; /* почти черный, для Japandi */
+}
+
+#contact p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #3A3A3A;
+}
+
+#contact b {
+    font-weight: 600;
+}
+
+/* Для адаптивности */
+@media (max-width: 768px) {
+    #contact {
+        padding: 60px 5%;
+    }
+
+    #contact h2 {
+        font-size: 28px;
+    }
+
+    #contact p {
+        font-size: 16px;
+    }
+}

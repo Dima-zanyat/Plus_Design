@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Индивидуальные дизайн-проекты от Анастасии</h1>
+        <p>Создаю современные, минималистичные и функциональные интерьеры. Эстетика, комфорт и профессиональный подход.</p>
+        <a href="{% url 'orders:create' %}" class="btn order-btn">Заказать проект</a>
+    </div>
+</section>
+{% endblock content %}
+
+

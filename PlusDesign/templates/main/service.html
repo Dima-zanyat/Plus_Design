@@ -1,0 +1,26 @@
+{% extends 'base.html'%}
+{% load static %}
+
+{% block head_extra %}
+    <link rel='stylesheet' href="{% static 'css/service.css' %}">
+{% endblock head_extra%}
+
+{% block content %}
+<section class="section" id="services">
+    <h2>Услуги</h2>
+    <div class="services">
+        <div class="service-card">
+            <h3>Дизайн квартиры</h3>
+            <p>Полное оформление интерьера с подбором материалов и мебели.</p>
+        </div>
+        <div class="service-card">
+            <h3>Дизайн дома</h3>
+            <p>Создание гармоничного пространства для жизни и отдыха.</p>
+        </div>
+        <div class="service-card">
+            <h3>Авторский надзор</h3>
+            <p>Контроль реализации проекта и сопровождение на всех этапах.</p>
+        </div>
+    </div>
+</section>
+{% endblock content %}

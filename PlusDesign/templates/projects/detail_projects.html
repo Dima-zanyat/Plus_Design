@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{% static 'css/detail_projects.css' %}">
+{% endblock head_extra %}
+
+{% block content %}
+<div class="project-back">
+    <a href="{% url 'projects:list' %}">← Вернуться к списку проектов</a>
+</div>
+
+<section class="project-detail d-flex flex-wrap">
+    <!-- Галерея -->
+    <div class="project-gallery">
+        <!-- Основное изображение -->
+        <img id="mainImage" src="{{ object.image.url }}" alt="{{ object.title }}" data-bs-toggle="modal" data-bs-target="#imageModal">
+
+        <!-- Миниатюры -->
+        <div class="d-flex mt-3 gap-2 justify-content-center">
+            {% for img in images %}
+            <img src="{{ img.image.url }}" class="img-thumbnail thumb {% if forloop.first %}active{% endif %}" data-index="{{ forloop.counter0 }}">
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Информация -->
+    <div class="project-info ms-4">
+        <h1 class="project-title">{{ object.title }}</h1>
+        <p class="project-date">Создано: {{ object.created_at|date:"d M Y" }}</p>
+        <div class="project-description">
+            <p>{{ object.description }}</p>
+        </div>
+    </div>
+</section>
+
+<!-- Модальное окно с фиксированным размером -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg"> <!-- фиксируем ширину -->
+    <div class="modal-content">
+      
+      <!-- Шапка модалки с крестиком справа -->
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-0 text-center fixed-modal-body">
+        <button class="modal-prev">&lsaquo;</button>
+        <img id="modalImage" src="{{ object.image.url }}" alt="{{ object.title }}">
+        <button class="modal-next">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script>
+    const mainImage = document.getElementById('mainImage');
+    const modalImage = document.getElementById('modalImage');
+    const thumbs = document.querySelectorAll('.thumb');
+
+    let currentIndex = 0;
+
+    // Получаем массив URL всех изображений
+    const imageUrls = Array.from(thumbs).map(t => t.src);
+
+    function updateMainImage(index) {
+        currentIndex = index;
+        mainImage.src = imageUrls[currentIndex];
+        modalImage.src = imageUrls[currentIndex];
+        thumbs.forEach(t => t.classList.remove('active'));
+        thumbs[currentIndex].classList.add('active');
+    }
+
+    // Клик по миниатюрам
+    thumbs.forEach((thumb, index) => {
+        thumb.addEventListener('click', () => updateMainImage(index));
+    });
+
+    // Клик по основному изображению открывает модалку
+    mainImage.addEventListener('click', () => modalImage.src = imageUrls[currentIndex]);
+
+    // Кнопки в модалке
+    document.querySelector('.modal-prev').addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + imageUrls.length) % imageUrls.length;
+        modalImage.src = imageUrls[currentIndex];
+        mainImage.src = imageUrls[currentIndex];
+        thumbs.forEach(t => t.classList.remove('active'));
+        thumbs[currentIndex].classList.add('active');
+    });
+
+    document.querySelector('.modal-next').addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % imageUrls.length;
+        modalImage.src = imageUrls[currentIndex];
+        mainImage.src = imageUrls[currentIndex];
+        thumbs.forEach(t => t.classList.remove('active'));
+        thumbs[currentIndex].classList.add('active');
+    });
+</script>
+{% endblock content %}
